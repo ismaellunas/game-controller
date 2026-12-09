@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1024px;
+    height: 1024px;
+    background: transparent;
+    overflow: hidden;
+  }
+  .badge {
+    width: 1024px;
+    height: 1024px;
+    box-sizing: border-box;
+    border-radius: 220px;
+    background: linear-gradient(135deg, #1c1e26, #0a0b0e);
+    border: 16px solid #e8b84b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .circle {
+    width: 620px;
+    height: 620px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f6d98a, #e8b84b 65%, #c08f2c 100%);
+    box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.18) inset, 0 18px 40px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mark {
+    font-family: "Arial Black", Arial, sans-serif;
+    font-weight: 900;
+    font-size: 420px;
+    color: #17130c;
+    line-height: 1;
+    transform: translateY(-14px);
+  }
+</style>
+</head>
+<body>
+  <div class="badge">
+    <div class="circle">
+      <div class="mark">?</div>
+    </div>
+  </div>
+</body>
+</html>

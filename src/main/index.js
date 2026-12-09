@@ -7,6 +7,7 @@ const games = require('./games-registry');
 const DASHBOARD_HTML = path.join(__dirname, '..', 'renderer', 'dashboard', 'index.html');
 const BLANK_HTML = path.join(__dirname, '..', 'renderer', 'blank', 'index.html');
 const PRELOAD = path.join(__dirname, '..', 'preload', 'bridge-preload.js');
+const APP_ICON = path.join(__dirname, '..', '..', 'assets', 'icon.png');
 
 let controllerWindow = null;
 let displayWindow = null;
@@ -18,6 +19,7 @@ function createControllerWindow() {
     width: 960,
     height: 720,
     title: 'Great Emmanuel Worship Church, Inc — Game Night',
+    icon: APP_ICON,
     webPreferences: {
       preload: PRELOAD,
       contextIsolation: true,
@@ -43,6 +45,7 @@ function createDisplayWindow() {
     show: false,
     autoHideMenuBar: true,
     title: 'Game Display',
+    icon: APP_ICON,
     webPreferences: {
       preload: PRELOAD,
       contextIsolation: true,
