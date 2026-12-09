@@ -1,0 +1,187 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  color: #ffffff;
+  background: #000;
+}
+
+/* Preset gradient themes — picked by the host, applied as a body class. */
+body.theme-ocean-breeze {
+  background: linear-gradient(135deg, #36d1dc, #5b86e5);
+}
+body.theme-sunset-pop {
+  background: linear-gradient(135deg, #ff7e5f, #ee0979);
+}
+body.theme-grape-soda {
+  background: linear-gradient(135deg, #8e2de2, #4a00e0);
+}
+body.theme-forest-glow {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+body.theme-candy {
+  background: linear-gradient(135deg, #f857a6, #ff5858);
+}
+
+.screen {
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#waiting,
+#ended {
+  font-size: 5vw;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+#play {
+  flex-direction: column;
+  position: relative;
+}
+
+#timer-badge {
+  position: absolute;
+  top: 4vh;
+  right: 4vw;
+  width: 9vw;
+  height: 9vw;
+  min-width: 90px;
+  min-height: 90px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#timer {
+  font-family: "Consolas", "Courier New", monospace;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 2.6vw;
+}
+
+#timer.zero {
+  color: #ff5c5c;
+  animation: flash 1s steps(2, start) infinite;
+}
+
+#paused-badge {
+  position: absolute;
+  top: 4vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.6vw;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ffe9a8;
+}
+
+#content {
+  width: 66vw;
+  display: flex;
+  flex-direction: column;
+  gap: 3vh;
+}
+
+.pill {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+
+.question-pill {
+  padding: 3vh 4vw;
+}
+
+#question-text {
+  font-size: 3.4vw;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.options-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+}
+
+.option-pill {
+  display: flex;
+  align-items: center;
+  gap: 1.5vw;
+  padding: 2vh 3vw;
+  position: relative;
+}
+
+.option-letter {
+  width: 3.6vw;
+  height: 3.6vw;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.6vw;
+  flex-shrink: 0;
+}
+
+.option-pill span:not(.option-letter):not(.check-mark) {
+  font-size: 2.2vw;
+  font-weight: 700;
+  text-align: left;
+}
+
+.check-mark {
+  display: none;
+  margin-left: auto;
+  font-size: 2.4vw;
+  color: #1fae63;
+}
+
+/* Reveal effect: the correct answer is highlighted, the others are dimmed —
+   so the answer reads as visually distinct, not just differently colored. */
+.option-pill.correct {
+  background: rgba(46, 214, 122, 0.3);
+  border-color: #2ed67a;
+  box-shadow: 0 0 6vh rgba(46, 214, 122, 0.55);
+  transform: scale(1.05);
+}
+
+.option-pill.correct .check-mark {
+  display: inline;
+}
+
+.option-pill.dimmed {
+  opacity: 0.35;
+  filter: grayscale(0.5);
+}
+
+@keyframes flash {
+  50% {
+    opacity: 0.3;
+  }
+}

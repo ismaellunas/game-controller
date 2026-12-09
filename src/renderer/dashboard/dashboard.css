@@ -1,0 +1,75 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #121318;
+  color: #f2f2f2;
+  box-sizing: border-box;
+}
+
+.brand-header {
+  padding: 20px 32px 12px;
+  border-bottom: 1px solid #2c2e38;
+}
+
+.brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #e8b84b;
+  text-transform: uppercase;
+}
+
+.brand-tagline {
+  font-size: 13px;
+  color: #8a8d99;
+  margin-top: 2px;
+}
+
+main {
+  padding: 32px;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.game-card {
+  text-align: left;
+  background: #1c1e26;
+  border: 1px solid #2c2e38;
+  border-radius: 10px;
+  padding: 20px;
+  color: #f2f2f2;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+  font-family: inherit;
+}
+
+.game-card:hover {
+  border-color: #e8b84b;
+  transform: translateY(-2px);
+}
+
+.game-card h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.game-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #a7a9b3;
+}

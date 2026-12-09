@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Multiple Choice Quiz — Display</title>
+  <link rel="stylesheet" href="display.css" />
+</head>
+<body>
+  <div id="waiting" class="screen">Waiting for the host to start the game…</div>
+
+  <div id="play" class="screen hidden">
+    <div id="paused-badge" class="hidden">Paused</div>
+    <div id="timer-badge"><span id="timer"></span></div>
+
+    <div id="content">
+      <div id="question-card" class="pill question-pill">
+        <span id="question-text"></span>
+      </div>
+
+      <div class="options-column">
+        <div class="pill option-pill" id="option-a-card">
+          <span class="option-letter">A</span>
+          <span id="option-a-text"></span>
+          <span class="check-mark">✓</span>
+        </div>
+        <div class="pill option-pill" id="option-b-card">
+          <span class="option-letter">B</span>
+          <span id="option-b-text"></span>
+          <span class="check-mark">✓</span>
+        </div>
+        <div class="pill option-pill" id="option-c-card">
+          <span class="option-letter">C</span>
+          <span id="option-c-text"></span>
+          <span class="check-mark">✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ended" class="screen hidden">End of Game</div>
+
+  <script src="display.js"></script>
+</body>
+</html>

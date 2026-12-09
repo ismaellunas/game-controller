@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Guess the Word — Controller</title>
+  <link rel="stylesheet" href="controller.css" />
+</head>
+<body>
+  <header class="brand-header">
+    <div class="brand-name">Great Emmanuel Worship Church, Inc</div>
+    <button id="back-to-dashboard-btn" class="back-link">← Back to Dashboard</button>
+  </header>
+
+  <main id="config-screen" class="screen">
+    <h1>Guess the Word — Setup</h1>
+
+    <label for="words">Words (one per line)</label>
+    <textarea id="words" rows="12" placeholder="apple&#10;banana&#10;cherry"></textarea>
+
+    <label for="round-minutes">Round duration (minutes)</label>
+    <input id="round-minutes" type="number" min="0.5" step="0.5" value="1" />
+
+    <fieldset>
+      <legend>Word order</legend>
+      <label><input type="radio" name="order" value="sequence" checked /> In order entered</label>
+      <label><input type="radio" name="order" value="random" /> Random</label>
+    </fieldset>
+
+    <fieldset class="color-fieldset">
+      <legend>Display colors (2nd screen)</legend>
+      <label class="color-field">Word text
+        <input type="color" id="word-color" value="#ffffff" />
+      </label>
+      <label class="color-field">Word background
+        <input type="color" id="word-background" value="#000000" />
+      </label>
+      <label class="color-field">Timer text
+        <input type="color" id="timer-color" value="#e8b84b" />
+      </label>
+      <label class="color-field">Timer background
+        <input type="color" id="timer-background" value="#15120c" />
+      </label>
+    </fieldset>
+
+    <button id="start-btn" disabled>Start</button>
+  </main>
+
+  <main id="play-screen" class="screen hidden">
+    <p id="progress"></p>
+    <h2 id="word"></h2>
+    <p id="timer"></p>
+    <div id="end-message" class="hidden">End of Game</div>
+    <div class="controls">
+      <button id="stop-btn">Stop</button>
+      <button id="next-btn">Next</button>
+      <button id="reset-btn">Reset</button>
+    </div>
+  </main>
+
+  <script src="controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "guess-the-word",
+  "version": "1.0.0",
+  "description": "Dashboard of dual-screen game-night games for Great Emmanuel Worship Church, Inc",
+  "private": true,
+  "author": "Great Emmanuel Worship Church, Inc",
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test src",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.example.guesstheword",
+    "productName": "Guess the Word",
+    "copyright": "Copyright © 2026 Great Emmanuel Worship Church, Inc",
+    "files": [
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "devDependencies": {
+    "electron": "^41.7.1",
+    "electron-builder": "^26.18.0"
+  }
+}

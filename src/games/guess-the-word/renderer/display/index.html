@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Guess the Word — Display</title>
+  <link rel="stylesheet" href="display.css" />
+</head>
+<body>
+  <div id="waiting" class="screen">Waiting for the host to start the game…</div>
+
+  <div id="play" class="screen hidden">
+    <div id="word-zone">
+      <div id="paused-badge" class="hidden">Paused</div>
+      <h1 id="word"></h1>
+    </div>
+    <div id="timer-zone">
+      <div id="timer"></div>
+    </div>
+  </div>
+
+  <div id="ended" class="screen hidden">End of Game</div>
+
+  <script src="display.js"></script>
+</body>
+</html>

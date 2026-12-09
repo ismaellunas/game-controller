@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Multiple Choice Quiz — Controller</title>
+  <link rel="stylesheet" href="controller.css" />
+</head>
+<body>
+  <header class="brand-header">
+    <div class="brand-name">Great Emmanuel Worship Church, Inc</div>
+    <button id="back-to-dashboard-btn" class="back-link">← Back to Dashboard</button>
+  </header>
+
+  <main id="config-screen" class="screen">
+    <h1>Multiple Choice Quiz — Setup</h1>
+
+    <div class="toolbar">
+      <button id="load-csv-btn" type="button">Load CSV…</button>
+      <button id="add-question-btn" type="button">+ Add Question</button>
+    </div>
+
+    <ul id="csv-errors" class="csv-errors hidden"></ul>
+
+    <div class="table-head">
+      <span>#</span>
+      <span>Question</span>
+      <span>Options (A / B / C)</span>
+      <span>Correct</span>
+      <span></span>
+    </div>
+    <div id="questions-list" class="questions-list"></div>
+
+    <div class="settings-row">
+      <label for="round-minutes">Round duration (minutes)
+        <input id="round-minutes" type="number" min="0.5" step="0.5" value="1" />
+      </label>
+
+      <fieldset>
+        <legend>Question order</legend>
+        <label><input type="radio" name="order" value="sequence" checked /> In order entered</label>
+        <label><input type="radio" name="order" value="random" /> Random</label>
+      </fieldset>
+
+      <label for="theme-select">Background theme
+        <select id="theme-select">
+          <option value="ocean-breeze">Ocean Breeze</option>
+          <option value="sunset-pop">Sunset Pop</option>
+          <option value="grape-soda">Grape Soda</option>
+          <option value="forest-glow">Forest Glow</option>
+          <option value="candy">Candy</option>
+        </select>
+      </label>
+    </div>
+
+    <button id="start-btn" disabled>Start</button>
+  </main>
+
+  <main id="play-screen" class="screen hidden">
+    <p id="progress"></p>
+    <div id="question-block">
+      <h2 id="question-text"></h2>
+      <div class="option-row"><span class="badge">A</span><span id="option-a"></span></div>
+      <div class="option-row"><span class="badge">B</span><span id="option-b"></span></div>
+      <div class="option-row"><span class="badge">C</span><span id="option-c"></span></div>
+      <p id="timer"></p>
+    </div>
+    <div id="end-message" class="hidden">End of Game</div>
+    <div class="controls">
+      <button id="stop-btn">Stop</button>
+      <button id="show-answer-btn">Show Answer</button>
+      <button id="next-btn">Next</button>
+      <button id="reset-btn">Reset</button>
+    </div>
+  </main>
+
+  <script src="controller.js"></script>
+</body>
+</html>
