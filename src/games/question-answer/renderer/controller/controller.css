@@ -1,0 +1,300 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #1b1d23;
+  color: #f2f2f2;
+}
+
+.brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid #2c2e38;
+}
+
+.brand-name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #e8b84b;
+  text-transform: uppercase;
+}
+
+.back-link {
+  background: none;
+  border: none;
+  color: #8a8d99;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.back-link:hover {
+  color: #f2f2f2;
+}
+
+.screen {
+  box-sizing: border-box;
+  min-height: calc(100vh - 53px);
+  padding: 24px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+
+button {
+  padding: 10px 18px;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  background: #4f7cff;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #3c3f4a;
+  color: #8a8d99;
+  cursor: not-allowed;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+}
+
+.csv-errors {
+  margin: 0;
+  padding: 10px 16px;
+  background: #3a2230;
+  border: 1px solid #7a3b52;
+  border-radius: 6px;
+  color: #f4a7c0;
+  font-size: 13px;
+}
+
+.table-head,
+.question-row {
+  display: grid;
+  grid-template-columns: 32px 2fr 2fr 36px;
+  gap: 10px;
+  align-items: start;
+}
+
+.table-head {
+  font-size: 12px;
+  color: #8a8d99;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0 4px;
+}
+
+.questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 42vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.question-row {
+  background: #22242c;
+  border: 1px solid #2c2e38;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.question-number {
+  color: #8a8d99;
+  font-size: 13px;
+  padding-top: 8px;
+}
+
+.question-text,
+.answer-text-input {
+  background: #272a33;
+  color: #f2f2f2;
+  border: 1px solid #3c3f4a;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.delete-row-btn {
+  background: #4a2630;
+  color: #f4a7c0;
+  padding: 6px 10px;
+  font-size: 13px;
+  align-self: start;
+}
+
+.settings-row {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.settings-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: #c7c9d1;
+}
+
+.settings-row input[type="number"],
+.settings-row select {
+  background: #272a33;
+  color: #f2f2f2;
+  border: 1px solid #3c3f4a;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+fieldset {
+  border: 1px solid #3c3f4a;
+  border-radius: 6px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+#start-btn {
+  align-self: flex-start;
+}
+
+#play-screen {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+#progress {
+  color: #8a8d99;
+  font-size: 14px;
+  margin: 0;
+}
+
+#question-text {
+  font-size: 32px;
+  margin: 8px 0 16px;
+  max-width: 70vw;
+}
+
+/* Each block carries its own label, so the host always sees two distinct
+   areas — question above, answer below — rather than the answer appearing
+   out of nowhere once revealed. */
+.block-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a8d99;
+}
+
+.block-divider {
+  width: 100%;
+  max-width: 420px;
+  border-top: 1px dashed #3c3f4a;
+  margin: 14px 0;
+}
+
+.answer-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  font-size: 18px;
+  padding: 8px 16px;
+  border: 1px dashed #3c3f4a;
+  border-radius: 999px;
+  color: #8a8d99;
+}
+
+.answer-row .badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #3c3f4a;
+  color: #f2f2f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.answer-row.revealed {
+  border-style: solid;
+  border-color: #2ea86b;
+  background: rgba(46, 168, 107, 0.12);
+  color: #2ea86b;
+  font-weight: 700;
+}
+
+.answer-row.revealed .badge {
+  background: #1fae63;
+  color: #0c1a12;
+}
+
+#timer {
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+  margin: 16px 0 0;
+}
+
+#timer.zero {
+  color: #ff5c5c;
+}
+
+#end-message {
+  font-size: 36px;
+  margin-bottom: 24px;
+}
+
+.controls {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+#stop-btn {
+  background: #d9a441;
+}
+
+#show-answer-btn {
+  background: #2ea86b;
+}
+
+#reset-btn {
+  background: #7a4ff2;
+}

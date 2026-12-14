@@ -1,0 +1,186 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  color: #ffffff;
+  background: #000;
+}
+
+/* Preset gradient themes — picked by the host, applied as a body class. */
+body.theme-ocean-breeze {
+  background: linear-gradient(135deg, #36d1dc, #5b86e5);
+}
+body.theme-sunset-pop {
+  background: linear-gradient(135deg, #ff7e5f, #ee0979);
+}
+body.theme-grape-soda {
+  background: linear-gradient(135deg, #8e2de2, #4a00e0);
+}
+body.theme-forest-glow {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+}
+body.theme-candy {
+  background: linear-gradient(135deg, #f857a6, #ff5858);
+}
+
+.screen {
+  box-sizing: border-box;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#waiting,
+#ended {
+  font-size: 5vw;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+#play {
+  flex-direction: column;
+  position: relative;
+}
+
+#timer-badge {
+  position: absolute;
+  top: 4vh;
+  right: 4vw;
+  width: 9vw;
+  height: 9vw;
+  min-width: 90px;
+  min-height: 90px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#timer {
+  font-family: "Consolas", "Courier New", monospace;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 2.6vw;
+}
+
+#timer.zero {
+  color: #ff5c5c;
+  animation: flash 1s steps(2, start) infinite;
+}
+
+#paused-badge {
+  position: absolute;
+  top: 4vh;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.6vw;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #ffe9a8;
+}
+
+#content {
+  width: 66vw;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5vh;
+}
+
+/* Each section carries its own label, so the question area and the answer
+   area are always visibly two distinct places — not just a card that pops
+   into existence once the host reveals it. */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2vh;
+}
+
+.section-label {
+  font-size: 1.1vw;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  padding-left: 1vw;
+}
+
+.divider {
+  width: 100%;
+  border-top: 1px dashed rgba(255, 255, 255, 0.3);
+}
+
+.pill {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.question-pill {
+  padding: 4vh 4vw;
+}
+
+#question-text {
+  font-size: 3.6vw;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Answer pill always reserves its space, so the layout tells the audience
+   "there is an answer here" before it's shown — just held back behind a
+   dashed, muted placeholder until the host (or the timer) reveals it. */
+.answer-pill {
+  padding: 3vh 4vw;
+  border-style: dashed;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.answer-pill.revealed {
+  border-style: solid;
+  background: rgba(46, 214, 122, 0.3);
+  border-color: #2ed67a;
+  box-shadow: 0 0 6vh rgba(46, 214, 122, 0.55);
+  color: #ffffff;
+  animation: reveal 0.35s ease;
+}
+
+#answer-text {
+  font-size: 3vw;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes flash {
+  50% {
+    opacity: 0.3;
+  }
+}

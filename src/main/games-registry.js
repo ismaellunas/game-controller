@@ -5,6 +5,8 @@ const guessTheWordManifest = require('../games/guess-the-word/manifest');
 const guessTheWordIpc = require('../games/guess-the-word/ipc');
 const quizManifest = require('../games/multiple-choice-quiz/manifest');
 const quizIpc = require('../games/multiple-choice-quiz/ipc');
+const qnaManifest = require('../games/question-answer/manifest');
+const qnaIpc = require('../games/question-answer/ipc');
 
 function entry(manifest, ipc, dirName) {
   return {
@@ -23,4 +25,5 @@ function entry(manifest, ipc, dirName) {
 module.exports = [
   entry(guessTheWordManifest, guessTheWordIpc, 'guess-the-word'),
   entry(quizManifest, quizIpc, 'multiple-choice-quiz'),
+  entry(qnaManifest, qnaIpc, 'question-answer'),
 ];

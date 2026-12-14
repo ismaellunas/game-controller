@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Question & Answer — Display</title>
+  <link rel="stylesheet" href="display.css" />
+</head>
+<body>
+  <div id="waiting" class="screen">Waiting for the host to start the game…</div>
+
+  <div id="play" class="screen hidden">
+    <div id="paused-badge" class="hidden">Paused</div>
+    <div id="timer-badge"><span id="timer"></span></div>
+
+    <div id="content">
+      <div class="section">
+        <span class="section-label">Question</span>
+        <div id="question-card" class="pill question-pill">
+          <span id="question-text"></span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section">
+        <span class="section-label">Answer</span>
+        <div class="pill answer-pill" id="answer-card">
+          <span id="answer-text"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="ended" class="screen hidden">End of Game</div>
+
+  <script src="display.js"></script>
+</body>
+</html>
