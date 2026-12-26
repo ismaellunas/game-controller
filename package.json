@@ -8,7 +8,9 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test src",
-    "dist": "electron-builder"
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
   },
   "build": {
     "appId": "com.example.guesstheword",
